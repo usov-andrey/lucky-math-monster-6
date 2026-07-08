@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lucky Monster Math</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app" aria-live="polite">
+      <section id="chooser-screen" class="panel-screen">
+        <div class="panel-card">
+          <header class="screen-header">
+            <p class="eyebrow">Lucky Monster Math</p>
+            <h1>Pick a buddy</h1>
+          </header>
+
+          <section id="monster-choices" class="monster-choices" aria-label="Monster choices"></section>
+
+          <section class="collection-panel">
+            <div class="collection-top">
+              <span class="mini-label">Collection</span>
+              <span id="collection-count">0</span>
+            </div>
+            <div id="collection-list" class="collection-list"></div>
+          </section>
+
+          <button id="start-session" class="primary-button" type="button">Start</button>
+        </div>
+      </section>
+
+      <section id="game-screen" class="panel-screen is-hidden">
+        <div class="game-shell">
+          <header class="topbar">
+            <div class="top-pill">
+              <span class="pill-label">Best</span>
+              <span id="best-score">0</span>
+            </div>
+            <div class="top-pill">
+              <span class="pill-label">Round</span>
+              <span id="round-label">1 / 12</span>
+            </div>
+            <div class="top-pill">
+              <span class="pill-label">Caught</span>
+              <span id="caught-count">0</span>
+            </div>
+          </header>
+
+          <section class="phase-strip">
+            <div id="phase-badge" class="phase-badge">Learn</div>
+            <div id="streak-badge" class="streak-badge">0</div>
+          </section>
+
+          <section class="arena">
+            <div class="arena-glow arena-glow-left"></div>
+            <div class="arena-glow arena-glow-right"></div>
+            <div id="capture-ring" class="capture-ring">
+              <div id="active-monster" class="monster monster-sun">
+                <div class="monster-ear monster-ear-left"></div>
+                <div class="monster-ear monster-ear-right"></div>
+                <div class="monster-body">
+                  <div class="monster-eye monster-eye-left"></div>
+                  <div class="monster-eye monster-eye-right"></div>
+                  <div class="monster-mouth"></div>
+                  <div class="monster-belly"></div>
+                </div>
+              </div>
+            </div>
+            <div class="progress-stack">
+              <div class="progress-row">
+                <span class="mini-label">Catch</span>
+                <div class="track"><div id="capture-fill" class="fill capture-fill"></div></div>
+              </div>
+              <div class="progress-row">
+                <span class="mini-label">Session</span>
+                <div class="track"><div id="session-fill" class="fill session-fill"></div></div>
+              </div>
+              <div class="progress-row">
+                <span class="mini-label">Boss</span>
+                <div class="track"><div id="boss-fill" class="fill boss-fill"></div></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="question-card">
+            <div class="question-top">
+              <div id="mode-chip" class="mode-chip">6 x ?</div>
+              <button id="play-question" class="play-button small-play" type="button">Play</button>
+            </div>
+            <div id="question-text" class="question-text">6 x 4</div>
+            <div id="feedback" class="feedback">Tap play. Tap the answer.</div>
+          </section>
+
+          <section id="answers" class="answers" aria-label="Answer choices">
+            <button class="answer-button" type="button">24</button>
+            <button class="answer-button" type="button">18</button>
+            <button class="answer-button" type="button">30</button>
+          </section>
+        </div>
+      </section>
+
+      <section id="reward-screen" class="reward-screen is-hidden">
+        <div class="reward-card">
+          <div id="reward-monster" class="reward-monster monster monster-sun">
+            <div class="monster-ear monster-ear-left"></div>
+            <div class="monster-ear monster-ear-right"></div>
+            <div class="monster-body">
+              <div class="monster-eye monster-eye-left"></div>
+              <div class="monster-eye monster-eye-right"></div>
+              <div class="monster-mouth"></div>
+              <div class="monster-belly"></div>
+            </div>
+          </div>
+          <p class="eyebrow">Reward</p>
+          <h1>Monster caught!</h1>
+          <p id="reward-score" class="reward-score">0 / 12</p>
+          <div class="reward-actions">
+            <button id="play-again" class="primary-button" type="button">Play again</button>
+            <button id="change-buddy" class="secondary-button" type="button">New buddy</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
