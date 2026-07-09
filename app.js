@@ -1,8 +1,8 @@
 const STORAGE_KEYS = {
-  best: "lucky-math-6-best-score",
-  session: "lucky-math-6-session-v2",
-  collection: "lucky-math-6-collection",
-  selectedMonster: "lucky-math-6-selected-monster",
+  best: "lucky-math-7-best-score",
+  session: "lucky-math-7-session-v2",
+  collection: "lucky-math-7-collection",
+  selectedMonster: "lucky-math-7-selected-monster",
 };
 
 const MONSTERS = [
@@ -12,7 +12,7 @@ const MONSTERS = [
 ];
 
 const SETTINGS = {
-  table: 6,
+  table: 7,
   totalRounds: 12,
   catchGoal: 8,
   learnRounds: 3,
@@ -244,35 +244,35 @@ function setMonsterVisual(target, monsterId) {
 
 function getQuestionModeLabel(question) {
   if (question.type === "missing") {
-    return "? x 6";
+    return `? x ${SETTINGS.table}`;
   }
   if (question.type === "compare") {
     return "Bigger";
   }
-  return "6 x ?";
+  return `${SETTINGS.table} x ?`;
 }
 
 function getQuestionPrompt(question) {
   const product = SETTINGS.table * question.factor;
   if (question.type === "missing") {
-    return `? x 6 = ${product}`;
+    return `? x ${SETTINGS.table} = ${product}`;
   }
   if (question.type === "compare") {
     return `Which is bigger?`;
   }
-  return `6 x ${question.factor}`;
+  return `${SETTINGS.table} x ${question.factor}`;
 }
 
 function getVoiceText(question) {
   const product = SETTINGS.table * question.factor;
   if (question.type === "missing") {
-    return `What number times 6 is ${product}?`;
+    return `What number times ${SETTINGS.table} is ${product}?`;
   }
   if (question.type === "compare") {
     const rivalFactor = Math.max(1, Math.min(12, question.factor + (question.factor < 11 ? 1 : -1)));
-    return `Which is bigger? 6 times ${question.factor}, or 6 times ${rivalFactor}?`;
+    return `Which is bigger? ${SETTINGS.table} times ${question.factor}, or ${SETTINGS.table} times ${rivalFactor}?`;
   }
-  return `What is 6 times ${question.factor}?`;
+  return `What is ${SETTINGS.table} times ${question.factor}?`;
 }
 
 function buildChoices(question) {
@@ -280,8 +280,10 @@ function buildChoices(question) {
 
   if (question.type === "compare") {
     const rivalFactor = Math.max(1, Math.min(12, question.factor + (question.factor < 11 ? 1 : -1)));
-    const correctText = SETTINGS.table * question.factor > SETTINGS.table * rivalFactor ? `6 x ${question.factor}` : `6 x ${rivalFactor}`;
-    const wrongText = correctText === `6 x ${question.factor}` ? `6 x ${rivalFactor}` : `6 x ${question.factor}`;
+    const leftText = `${SETTINGS.table} x ${question.factor}`;
+    const rightText = `${SETTINGS.table} x ${rivalFactor}`;
+    const correctText = SETTINGS.table * question.factor > SETTINGS.table * rivalFactor ? leftText : rightText;
+    const wrongText = correctText === leftText ? rightText : leftText;
     return shuffle([
       { value: correctText, label: correctText, correct: true },
       { value: wrongText, label: wrongText, correct: false },

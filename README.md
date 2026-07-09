@@ -1,6 +1,6 @@
 # Lucky Monster Math
 
-Simple tablet-friendly monster-catching math game for practicing the 6 times table.
+Simple tablet-friendly monster-catching math game for practicing the 7 times table.
 
 ## Run locally
 
